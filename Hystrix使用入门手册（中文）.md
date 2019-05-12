@@ -2,7 +2,7 @@
 
 Hystrix是Netflix开源的一款容错系统，能帮助使用者码出具备强大的容错能力和鲁棒性的程序。如果某程序或class要使用Hystrix，只需简单继承`HystrixCommand/HystrixObservableCommand`并重写`run()/construct()`，然后调用程序实例化此class并执行`execute()/queue()/observe()/toObservable()`。
 
-<pre><code>
+```Java
 // HelloWorldHystrixCommand要使用Hystrix功能 
 public class HelloWorldHystrixCommand extends HystrixCommand {  
     private final String name; 
@@ -16,16 +16,16 @@ public class HelloWorldHystrixCommand extends HystrixCommand {
         return "Hello " + name; 
     } 
 } 
-</code></pre>
+```
 
-``` 
+```Java 
 /* 调用程序对HelloWorldHystrixCommand实例化，执行execute()即触发HelloWorldHystrixCommand.run()的执行 */ 
 String result = new HelloWorldHystrixCommand("HLX").execute();
 System.out.println(result);  // 打印出Hello HLX 
 ```
 
 pom.xml加上以下依赖。spring cloud也集成了hystrix，不过本文只介绍原生hystrix。
-```
+```Maven
 <dependency>
   <groupId>com.netflix.hystrix</groupId>
   <artifactId>hystrix-core</artifactId>
@@ -57,7 +57,7 @@ pom.xml加上以下依赖。spring cloud也集成了hystrix，不过本文只介
 
 ## 3、fallback（降级） 
 使用fallback机制很简单，继承`HystrixCommand`只需重写`getFallback()`，继承`HystrixObservableCommand`只需重写`resumeWithFallback()`，比如`HelloWorldHystrixCommand`加上下面代码片段：
-```
+```Java
 @Override
 protected String getFallback() {
     return "fallback: " + name;
@@ -104,7 +104,7 @@ hystrix支持N个请求自动合并为一个请求，这个功能在有网络交
 ## 附录：各种策略配置 
 根据http://hot66hot.iteye.com/blog/2155036 整理而得。
 * HystrixCommandProperties 
-``` 
+```Java
 /* --------------统计相关------------------*/ 
 // 统计滚动的时间窗口,默认:5000毫秒（取自circuitBreakerSleepWindowInMilliseconds）   
 private final HystrixProperty metricsRollingStatisticalWindowInMilliseconds;   
@@ -145,9 +145,9 @@ private final HystrixProperty executionIsolationThreadInterruptOnTimeout;
 private final HystrixProperty requestLogEnabled;   
 //是否开启请求缓存,默认:true   
 private final HystrixProperty requestCacheEnabled; // Whether request caching is enabled. 
-``` 
+```
 * HystrixCollapserProperties 
-``` 
+```Java 
 //请求合并是允许的最大请求数,默认: Integer.MAX_VALUE   
 private final HystrixProperty maxRequestsInBatch;   
 //批处理过程中每个命令延迟的时间,默认:10毫秒   
@@ -156,7 +156,7 @@ private final HystrixProperty timerDelayInMilliseconds;  
 private final HystrixProperty requestCacheEnabled; 
 ``` 
 * HystrixThreadPoolProperties 
-``` 
+```Java
 /* 配置线程池大小,默认值10个. 建议值:请求高峰时99.5%的平均响应时间 + 向上预留一些即可 */ 
 private final HystrixProperty corePoolSize; 
 /* 配置线程值等待队列长度,默认值:-1 建议值:-1表示不等待直接拒绝,测试表明线程池使用直接决绝策略+ 合适大小的非回缩线程池效率最高.所以不建议修改此值。 当使用非回缩线程池时，queueSizeRejectionThreshold,keepAliveTimeMinutes 参数无效 */
@@ -167,4 +167,4 @@ private final HystrixProperty maxQueueSize;
 * https://github.com/Netflix/Hystrix 
 * https://github.com/Netflix/Hystrix/wiki/How-To-Use 
 * http://hot66hot.iteye.com/blog/2155036
-***
+
