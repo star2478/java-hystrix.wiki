@@ -25,7 +25,7 @@ System.out.println(result);  // 打印出Hello HLX
 ```
 
 pom.xml加上以下依赖。spring cloud也集成了hystrix，不过本文只介绍原生hystrix。
-```Maven
+```XML
 <dependency>
   <groupId>com.netflix.hystrix</groupId>
   <artifactId>hystrix-core</artifactId>
