@@ -1,8 +1,8 @@
-> 导语：网上资料（尤其中文文档）对hystrix基础功能的解释比较笼统，看了往往一头雾水。为此，本文将通过若干demo，加入对[官网How-it-Works](https://github.com/Netflix/Hystrix/wiki/How-it-Works)的理解和翻译，力求更清晰解释hystrix的基础功能。所用demo均对[官网How-To-Use](https://github.com/Netflix/Hystrix/wiki/How-To-Use)进行了二次修改，见https://github.com/star2478/java-hystrix 
+> 导语：本文是从[我的个人简书](https://www.jianshu.com/p/b9af028efebb)上copy下来的。网上资料（尤其中文文档）对hystrix基础功能的解释比较笼统，看了往往一头雾水。为此，本文将通过若干demo，加入对[官网How-it-Works](https://github.com/Netflix/Hystrix/wiki/How-it-Works)的理解和翻译，力求更清晰解释hystrix的基础功能。所用demo均对[官网How-To-Use](https://github.com/Netflix/Hystrix/wiki/How-To-Use)进行了二次修改，见https://github.com/star2478/java-hystrix 
 
-Hystrix是Netflix开源的一款容错系统，能帮助使用者码出具备强大的容错能力和鲁棒性的程序。如果某程序或class要使用Hystrix，只需简单继承`HystrixCommand/HystrixObservableCommand`并重写`run()/construct()`，然后调用程序实例化此class并执行`execute()/queue()/observe()/toObservable()`。 
+Hystrix是Netflix开源的一款容错系统，能帮助使用者码出具备强大的容错能力和鲁棒性的程序。如果某程序或class要使用Hystrix，只需简单继承`HystrixCommand/HystrixObservableCommand`并重写`run()/construct()`，然后调用程序实例化此class并执行`execute()/queue()/observe()/toObservable()`。
 
-``` 
+<pre><code>
 // HelloWorldHystrixCommand要使用Hystrix功能 
 public class HelloWorldHystrixCommand extends HystrixCommand {  
     private final String name; 
@@ -16,7 +16,8 @@ public class HelloWorldHystrixCommand extends HystrixCommand {
         return "Hello " + name; 
     } 
 } 
-``` 
+</code></pre>
+
 ``` 
 /* 调用程序对HelloWorldHystrixCommand实例化，执行execute()即触发HelloWorldHystrixCommand.run()的执行 */ 
 String result = new HelloWorldHystrixCommand("HLX").execute();
@@ -163,6 +164,7 @@ private final HystrixProperty maxQueueSize;
 ```
  
 ## 参考文献 
-https://github.com/Netflix/Hystrix 
-https://github.com/Netflix/Hystrix/wiki/How-To-Use 
-http://hot66hot.iteye.com/blog/2155036
+* https://github.com/Netflix/Hystrix 
+* https://github.com/Netflix/Hystrix/wiki/How-To-Use 
+* http://hot66hot.iteye.com/blog/2155036
+***
